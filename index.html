@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Dinner</title>
+<style>
+:root{color-scheme:light;--bg:#f1f4f8;--surface:#fff;--soft:#f6f8fb;--text:#17263b;--muted:#59697e;--accent:#244c78;--on:#fff;--line:#dce3ec;--shadow:0 8px 28px #142c4810;--nav:#14283f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101827;--surface:#192538;--soft:#202e43;--text:#edf2f9;--muted:#aebdd0;--accent:#a5c9f3;--on:#14283f;--line:#35445a;--shadow:0 8px 28px #0002;--nav:#101c2d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:var(--nav);color:#fff;padding:28px max(24px,calc((100% - 1100px)/2));} .eyebrow{font-size:11px;font-weight:750;letter-spacing:.18em;text-transform:uppercase;color:#b5cbe5;margin:0 0 5px}.brand{font-size:29px;font-weight:750;letter-spacing:-.045em;margin:0;line-height:1.2}.subtitle{color:#c2d0e1;font-size:14px;margin:7px 0 0}main{max-width:1148px;margin:auto;padding:24px}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:24px;box-shadow:var(--shadow)}button{font:inherit;font-weight:650;cursor:pointer;border:1px solid transparent;border-radius:9px;background:var(--accent);color:var(--on);padding:11px 18px;transition:background .15s,filter .15s}button:hover:not(:disabled){filter:brightness(.92)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #6298dc;outline-offset:3px}nav button{background:transparent;color:var(--muted);padding:12px 8px;font-size:14px}nav button[aria-selected=true]{background:var(--accent);color:var(--on)}[hidden]{display:none!important}section{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow)}h1,h2,h3{line-height:1.25;letter-spacing:-.025em;margin:0 0 14px}h1{font-size:clamp(28px,4vw,40px)}h2{font-size:24px}h3{font-size:16px;margin-top:28px}p{margin:0 0 16px}small{color:var(--muted)}.section-kicker{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:8px}.search-area{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:24px}.search-area h2{font-size:18px}input[type=search],select{font:inherit;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px}#recipeSearch{width:100%}#searchResults{list-style:none;padding:0;margin:0;max-height:300px;overflow:auto}#searchResults li{margin-top:8px}#searchResults button{width:100%;text-align:left;background:var(--surface);color:var(--text);border-color:var(--line)}.serving{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;margin:0 0 20px}#time,#nutritionSummary,#total{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px;color:var(--muted);font-size:14px}#total{font-size:18px;font-weight:650;color:var(--text)}.recipe-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:28px;margin-top:26px}.recipe-grid>div{min-width:0}.recipe-grid h2{font-size:20px}#ingredients{list-style:none;padding:0;margin:0}#ingredients li{padding:10px 0;border-bottom:1px solid var(--line)}#steps{list-style:none;counter-reset:step;padding:0;margin:0}#steps li{counter-increment:step;position:relative;padding:0 0 20px 46px;min-height:40px}#steps li:before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;background:var(--soft);border:1px solid var(--line);color:var(--accent);font-size:13px;font-weight:750;width:32px;height:32px;display:grid;place-items:center;border-radius:9px}.actions{display:flex;gap:12px;border-top:1px solid var(--line);padding-top:22px;margin-top:22px}.actions button{flex:1}#spin,#clear,#week button{background:var(--surface);color:var(--accent);border-color:var(--line)}#week{padding-left:24px}#week li{padding:14px 0;border-bottom:1px solid var(--line)}#week button{font-size:13px;padding:5px 10px;margin-left:8px}#grocery{list-style:none;padding:0}#grocery li{border-bottom:1px solid var(--line);padding:14px 0}#grocery label{display:flex;align-items:flex-start;gap:12px;cursor:pointer}input[type=checkbox]{accent-color:var(--accent);width:19px;height:19px;flex:none;margin-top:4px}#grocery label:has(input:checked){color:var(--muted);text-decoration:line-through}.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.stat{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px}.stat strong{display:block;font-size:clamp(20px,3vw,29px);letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}.stat small{display:block;font-size:12px}.macro-bar{display:flex;height:18px;border-radius:20px;overflow:hidden;background:var(--line)}.macro-bar span{display:block}#macroLegend{font-size:14px;color:var(--muted);margin-top:10px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}.nutrition-table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}.nutrition-table th,.nutrition-table td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}.nutrition-table th{background:var(--soft);color:var(--muted);font-size:12px}.nutrition-table th:first-child,.nutrition-table td:first-child{text-align:left}.nutrition-table tr:last-child td{border-bottom:0}footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0 0}@media(max-width:760px){main{padding:14px}section{padding:20px}.recipe-grid{grid-template-columns:1fr;gap:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{font-size:12px;padding:10px 4px}.actions{flex-direction:column}header{padding:22px 20px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#week{list-style:none;padding:0;display:grid;gap:12px}#week>li{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.meal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.meal-title{font-weight:700;font-size:18px}.meal-meta{display:block;color:var(--muted);font-size:13px}.meal-controls,.planner-tools{display:flex;gap:8px;flex-wrap:wrap}#week .meal-controls button{margin:0;padding:8px 12px}.planner-tools button{background:var(--surface);color:var(--accent);border-color:var(--line);font-size:14px;padding:8px 12px}.meal-detail{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.meal-detail .recipe-grid{margin-top:16px}.meal-detail .recipe-grid h3{margin:0 0 12px}.meal-detail .meal-ingredients,.meal-detail .meal-steps{list-style:none;margin:0;padding:0}.meal-detail .meal-ingredients li{padding:8px 0;border-bottom:1px solid var(--line)}.meal-detail .meal-steps{counter-reset:mealstep}#week .meal-detail .meal-steps > li{counter-increment:mealstep;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;padding:0 0 16px;border:0;min-height:36px;overflow-wrap:anywhere}#week .meal-detail .meal-steps > li:before{content:counter(mealstep,decimal-leading-zero);position:static;background:var(--soft);color:var(--accent);border:1px solid var(--line);border-radius:8px;width:30px;height:30px;display:grid;place-items:center;font-weight:700;font-size:13px}.meal-summary{background:var(--soft);padding:12px;border-radius:8px;color:var(--muted);font-size:14px;margin:0}.planner-hint{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><p class="eyebrow">Personal meal planner</p><p class="brand">Weekly Dinner</p><p class="subtitle">Plan your meals. Cook with confidence. Shop smarter.</p></header>
+<main>
+<nav role="tablist" aria-label="Meal planner navigation">
+  <button id="tab-recipes" role="tab" aria-controls="panel-recipes" aria-selected="true" data-tab="recipes">Recipes</button>
+  <button id="tab-planner" role="tab" aria-controls="panel-planner" aria-selected="false" data-tab="planner" tabindex="-1">Meal planner</button>
+  <button id="tab-nutrition" role="tab" aria-controls="panel-nutrition" aria-selected="false" data-tab="nutrition" tabindex="-1">Nutrition</button>
+  <button id="tab-groceries" role="tab" aria-controls="panel-groceries" aria-selected="false" data-tab="groceries" tabindex="-1">Groceries</button>
+</nav>
+<section id="panel-recipes" role="tabpanel" aria-labelledby="tab-recipes">
+
+  <div class="search-area"><h2>Find a recipe</h2>
+
+<input
+  type="search"
+  id="recipeSearch"
+  placeholder="Search recipes or ingredients..."
+  autocomplete="off"
+>
+
+<ul id="searchResults"></ul></div>
+  <p class="serving"><label for="people">How many servings? </label>
+    <select id="people">
+      <option>1</option><option>2</option><option>3</option><option selected>4</option>
+      <option>5</option><option>6</option><option>7</option><option>8</option>
+    </select></p>
+  <p class="section-kicker">Selected recipe</p>
+  <h1 id="name"></h1>
+  <p id="time"></p>
+  <div class="recipe-grid"><div><h2>Ingredients</h2>
+  <ul id="ingredients"></ul>
+  </div><div><h2>Cooking instructions</h2>
+  <ol id="steps"></ol></div></div>
+<div class="actions">
+  <button id="save">Save to this week</button>
+  <button id="spin">Pick another dinner</button></div>
+
+</section>
+<section id="panel-planner" role="tabpanel" aria-labelledby="tab-planner" hidden>
+  <h2 id="count"></h2>
+  <p class="planner-hint">Open any saved dinner to see its full recipe here. You can keep multiple recipes open.</p>
+  <div class="planner-tools"><button id="expandWeek" type="button">Expand all</button><button id="collapseWeek" type="button">Collapse all</button></div>
+  <ol id="week"></ol>
+  <button id="clear">Start a new week</button>
+
+</section>
+<section id="panel-nutrition" role="tabpanel" aria-labelledby="tab-nutrition" hidden>
+  <h2>Weekly nutrition</h2>
+  <p id="nutritionSummary"></p>
+  <h3>Average per saved dinner, per person</h3>
+  <div class="stats" id="nutritionAverage"></div>
+  <h3>Weekly totals per person</h3>
+  <div class="stats" id="nutritionTotals"></div>
+  <h3>Estimated macro calorie distribution</h3>
+  <div class="macro-bar" id="macroBar"></div>
+  <p id="macroLegend"></p>
+  <h3>Meal breakdown (per serving)</h3>
+  <div class="table-wrap"><table class="nutrition-table">
+  <thead><tr><th>Meal</th><th>kcal</th><th>Protein (g)</th><th>Carbs (g)</th><th>Fat (g)</th><th>Fiber (g)</th></tr></thead>
+  <tbody id="nutritionRows"></tbody></table></div>
+  <p><small>Estimates from your recipe database. Dinner only, not total daily nutrition. Macro percentages use 4 kcal/g for protein and carbs and 9 kcal/g for fat, so they may differ from listed calories.</small></p>
+</section>
+<section id="panel-groceries" role="tabpanel" aria-labelledby="tab-groceries" hidden>
+  <h2>Grocery list</h2>
+  <p id="total"></p>
+  <ul id="grocery"></ul>
+
+</section>
+<footer>Tonight’s Dinner · Meal planning made simple</footer></main>
+<script>
+// 1. Your recipes. Copy a block to add more.
+const recipes = [
+  {"name": "Chicken stir-fry", "cost": 2.75, "fiber": 4, "protein": 32, "carbs": 45, "fat": 12, "servings": 4, "calories": 420, "time": 25, "ingredients": ["1 lb chicken breast", "4 cups stir-fry vegetables", "1/3 cup stir-fry sauce", "1 tbsp oil", "1 cup rice"], "steps": ["Rinse rice and cook according to package directions; slice chicken into bite-size strips and measure sauce.", "Heat oil in a large skillet over medium-high heat. Spread chicken in a single layer and stir occasionally for 5–8 minutes, until 165°F.", "Add vegetables and stir-fry 5 minutes until hot and crisp-tender.", "Pour in sauce, toss for 1–2 minutes and serve over fluffed rice."]},
+  {"name": "Beef and broccoli", "cost": 3.75, "fiber": 5, "protein": 30, "carbs": 42, "fat": 25, "servings": 4, "calories": 510, "time": 30, "ingredients": ["1 lb flank steak", "4 cups broccoli", "1/4 cup soy sauce", "1 tbsp brown sugar", "1 tbsp cornstarch", "1 tbsp oil", "1 cup rice"], "steps": ["Cook rice according to package directions. Slice steak thinly across the grain and cut broccoli into florets.", "Whisk soy sauce, brown sugar and cornstarch with a splash of cold water until smooth.", "Heat oil over medium-high heat; sear beef in batches until browned and cooked to at least 145°F, then rest 3 minutes.", "Steam broccoli in the skillet with a splash of water, covered, for 4 minutes.", "Return beef, stir in sauce and simmer until thickened; serve over rice."]},
+  {"name": "Chicken fajitas", "cost": 2.75, "fiber": 5, "protein": 33, "carbs": 45, "fat": 20, "servings": 4, "calories": 490, "time": 30, "ingredients": ["1 lb chicken breast", "2 bell peppers", "1 onion", "1 packet fajita seasoning", "1 tbsp oil", "8 tortillas"], "steps": ["Slice chicken, peppers and onion into thin strips; measure seasoning.", "Heat oil in a large skillet over medium-high heat. Cook chicken 5–8 minutes, stirring, until 165°F.", "Add peppers, onion and seasoning; cook about 7 minutes until tender-crisp. Add a splash of water if seasoning sticks.", "Warm tortillas in a dry skillet or microwave and divide filling among them."]},
+  {"name": "Turkey chili", "cost": 1.83, "fiber": 10, "protein": 27, "carbs": 30, "fat": 9, "servings": 6, "calories": 310, "time": 40, "ingredients": ["1 lb ground turkey", "1 onion", "2 cans kidney beans", "1 can diced tomatoes", "2 tbsp chili powder"], "steps": ["Dice onion and drain and rinse kidney beans.", "Heat a large pot over medium heat; cook turkey and onion, breaking meat into small pieces, until turkey reaches 165°F.", "Stir in beans, tomatoes with juices and chili powder.", "Bring to a gentle boil, reduce heat and simmer uncovered 25 minutes, stirring occasionally. Add water if too thick.", "Taste and serve hot."]},
+  {"name": "Sloppy joes", "cost": 2.25, "fiber": 3, "protein": 27, "carbs": 36, "fat": 20, "servings": 4, "calories": 430, "time": 25, "ingredients": ["1 lb ground beef", "1 cup tomato sauce", "2 tbsp ketchup", "1 tbsp brown sugar", "1 tbsp mustard", "4 buns"], "steps": ["Measure tomato sauce, ketchup, sugar and mustard; split buns.", "Heat skillet over medium-high heat and crumble beef with a spatula until 160°F. Drain excess grease.", "Stir in sauce, ketchup, sugar and mustard; reduce heat to medium-low.", "Simmer 10 minutes, stirring until thick enough to spoon onto buns. Toast buns if desired and fill."]},
+  {"name": "Cheeseburgers", "cost": 2.50, "fiber": 2, "protein": 30, "carbs": 26, "fat": 35, "servings": 4, "calories": 540, "time": 25, "ingredients": ["1 lb ground beef", "4 slices cheese", "4 buns", "Lettuce and tomato", "Salt"], "steps": ["Shape beef into evenly sized patties, slightly wider than buns; season with salt.", "Heat skillet or grill over medium-high heat. Cook patties about 4–6 minutes per side, checking centers reach 160°F.", "Add cheese during the final minute and cover briefly to melt.", "Wash and slice lettuce and tomato; assemble burgers on buns."]},
+  {"name": "Turkey burgers", "cost": 2.25, "fiber": 2, "protein": 26, "carbs": 27, "fat": 15, "servings": 4, "calories": 350, "time": 25, "ingredients": ["1 lb ground turkey", "1 tsp garlic powder", "1 tsp salt", "4 buns", "Lettuce"], "steps": ["Mix turkey with garlic powder and salt just until combined; shape evenly sized patties.", "Heat a nonstick skillet over medium heat. Cook patties about 6 minutes per side, or until centers reach 165°F.", "Wash lettuce and toast buns if desired.", "Assemble burgers and serve immediately."]},
+  {"name": "Meatball subs", "cost": 3.50, "fiber": 4, "protein": 35, "carbs": 55, "fat": 40, "servings": 4, "calories": 720, "time": 25, "ingredients": ["1 lb frozen cooked meatballs", "1 jar pasta sauce", "4 sub rolls", "1 cup mozzarella"], "steps": ["Heat broiler and split sub rolls.", "Place frozen cooked meatballs and pasta sauce in a saucepan; cover and simmer over medium-low heat, stirring occasionally, until centers reach 165°F.", "Fill rolls with meatballs and sauce; sprinkle mozzarella evenly.", "Broil on a baking sheet for 1–2 minutes, watching closely until cheese bubbles."]},
+  {"name": "Baked ziti", "cost": 2.17, "fiber": 5, "protein": 33, "carbs": 60, "fat": 21, "servings": 6, "calories": 560, "time": 45, "ingredients": ["12 oz ziti", "1 lb ground beef", "1 jar pasta sauce", "2 cups mozzarella"], "steps": ["Preheat oven to 375°F. Boil ziti in water until about 2 minutes short of package time; drain.", "Brown beef over medium-high heat, breaking it up until 160°F; drain grease.", "Mix pasta, beef and sauce in a baking dish and distribute mozzarella over the top.", "Bake about 20 minutes until bubbling and hot throughout; rest 5 minutes before serving."]},
+  {"name": "Stovetop mac and cheese", "cost": 1.33, "fiber": 3, "protein": 24, "carbs": 58, "fat": 25, "servings": 6, "calories": 550, "time": 25, "ingredients": ["12 oz elbow pasta", "2 tbsp butter", "2 tbsp flour", "2 cups milk", "3 cups cheddar"], "steps": ["Boil pasta according to package directions and drain.", "Melt butter over medium-low heat in a saucepan. Whisk in flour and cook 1 minute.", "Gradually whisk in milk, stirring until smooth; simmer gently 3–5 minutes until thickened.", "Remove from heat, stir in cheddar in batches until melted, then fold in pasta and serve."]},
+  {"name": "Chicken Alfredo", "cost": 2.00, "fiber": 3, "protein": 37, "carbs": 57, "fat": 18, "servings": 6, "calories": 540, "time": 30, "ingredients": ["12 oz fettuccine", "1 lb chicken breast", "1 jar Alfredo sauce", "1 tbsp oil"], "steps": ["Bring a large pot of water to a boil and cook fettuccine according to package directions.", "Cut chicken into bite-size pieces. Heat oil over medium-high heat and cook chicken, stirring, until 165°F.", "Warm Alfredo sauce gently in the skillet; avoid a hard boil.", "Drain pasta, toss with chicken and sauce, and serve hot."]},
+  {"name": "Pesto pasta with peas", "cost": 2.25, "fiber": 6, "protein": 17, "carbs": 68, "fat": 21, "servings": 4, "calories": 530, "time": 20, "ingredients": ["12 oz penne", "1/2 cup pesto", "1 cup frozen peas", "Parmesan"], "steps": ["Bring water to a boil and cook penne according to package directions.", "Add frozen peas during the final 2 minutes; reserve a little cooking water before draining.", "Return pasta and peas to the warm pot off heat; stir in pesto.", "Add reserved water a spoonful at a time until evenly coated; finish with Parmesan."]},
+  {"name": "Sausage and pepper pasta", "cost": 1.83, "fiber": 4, "protein": 23, "carbs": 62, "fat": 22, "servings": 6, "calories": 540, "time": 30, "ingredients": ["12 oz penne", "14 oz smoked sausage", "2 bell peppers", "1 jar pasta sauce"], "steps": ["Slice sausage into rounds and peppers into strips.", "Cook penne according to package directions; drain.", "Brown sausage and peppers in a skillet over medium heat for 6–8 minutes, until peppers soften and sausage is heated according to package directions.", "Stir in pasta sauce and simmer 5 minutes; toss with pasta."]},
+  {"name": "Lasagna soup", "cost": 2.17, "fiber": 4, "protein": 26, "carbs": 37, "fat": 16, "servings": 6, "calories": 400, "time": 40, "ingredients": ["1 lb ground beef", "1 jar pasta sauce", "4 cups broth", "8 lasagna noodles", "1 cup mozzarella"], "steps": ["Brown beef in a large pot over medium-high heat, crumbling until 160°F; drain.", "Add pasta sauce and broth and bring to a boil.", "Break lasagna noodles into bite-size pieces and add to the pot.", "Reduce to a simmer and stir occasionally for about 15 minutes until noodles are tender; add water if needed.", "Ladle into bowls and top with mozzarella."]},
+  {"name": "Chicken noodle soup", "cost": 1.50, "fiber": 2, "protein": 22, "carbs": 24, "fat": 8, "servings": 6, "calories": 260, "time": 35, "ingredients": ["1 lb chicken breast", "6 cups broth", "2 carrots", "2 celery stalks", "6 oz egg noodles"], "steps": ["Peel and slice carrots and celery; place in a pot with broth and chicken.", "Bring to a gentle simmer, cover and cook until chicken reaches 165°F, roughly 15–20 minutes depending on thickness.", "Transfer chicken to a clean board and shred with two forks.", "Bring broth back to a boil, add noodles and cook according to package directions.", "Return chicken, heat through and serve."]},
+  {"name": "Vegetable lentil soup", "cost": 1.50, "fiber": 14, "protein": 16, "carbs": 45, "fat": 4, "servings": 4, "calories": 280, "time": 45, "ingredients": ["1 cup dried lentils", "1 onion", "2 carrots", "1 can diced tomatoes", "5 cups vegetable broth", "1 tbsp oil"], "steps": ["Rinse lentils and remove any debris; dice onion and carrots.", "Heat oil in a soup pot over medium heat and cook vegetables 5 minutes.", "Add lentils, tomatoes and broth; bring to a boil.", "Reduce heat, partially cover and simmer 25–35 minutes until lentils are tender, stirring occasionally.", "Adjust consistency with water if needed and serve."]},
+  {"name": "Minestrone", "cost": 1.50, "fiber": 9, "protein": 9, "carbs": 41, "fat": 4, "servings": 6, "calories": 240, "time": 40, "ingredients": ["1 onion", "2 carrots", "1 zucchini", "1 can white beans", "1 can diced tomatoes", "5 cups broth", "1 cup small pasta", "1 tbsp oil"], "steps": ["Dice onion, carrots and zucchini; drain and rinse beans.", "Heat oil over medium heat and soften onion and carrots for 5 minutes.", "Add zucchini, beans, tomatoes and broth; simmer 15 minutes.", "Stir in pasta and simmer until tender, about 10 minutes or package time.", "Serve hot; add water if soup becomes too thick."]},
+  {"name": "Potato soup", "cost": 1.33, "fiber": 4, "protein": 10, "carbs": 42, "fat": 10, "servings": 6, "calories": 300, "time": 40, "ingredients": ["2 lb potatoes", "1 onion", "4 cups broth", "1 cup milk", "1 cup cheddar"], "steps": ["Wash and cube potatoes; dice onion.", "Combine potatoes, onion and broth in a pot, bring to a boil and simmer about 20 minutes until fork-tender.", "Mash some potatoes directly in the pot to thicken the soup.", "Reduce heat to low, stir in milk and cheddar until melted; do not boil.", "Serve hot."]},
+  {"name": "Broccoli cheddar soup", "cost": 1.83, "fiber": 3, "protein": 17, "carbs": 22, "fat": 23, "servings": 6, "calories": 360, "time": 35, "ingredients": ["4 cups broccoli", "1 onion", "3 tbsp butter", "1/4 cup flour", "3 cups broth", "2 cups milk", "2 cups cheddar"], "steps": ["Chop onion and broccoli; measure flour, broth, milk and cheese.", "Melt butter over medium heat and soften onion 4–5 minutes. Stir in flour for 1 minute.", "Gradually whisk in broth and milk until smooth.", "Add broccoli and simmer gently 15 minutes until tender.", "Remove from heat and stir in cheddar gradually until melted."]},
+  {"name": "Chicken tortilla soup", "cost": 1.83, "fiber": 6, "protein": 22, "carbs": 32, "fat": 9, "servings": 6, "calories": 300, "time": 30, "ingredients": ["2 cups cooked chicken", "4 cups broth", "1 can diced tomatoes with chiles", "1 can black beans", "1 cup corn", "Tortilla chips"], "steps": ["Shred cooked chicken; drain and rinse beans and measure corn.", "Combine chicken, broth, tomatoes, beans and corn in a large pot.", "Bring to a boil, reduce heat and simmer 20 minutes, until chicken is reheated to 165°F.", "Ladle into bowls and add tortilla chips just before serving."]},
+  {"name": "Sheet pan chicken thighs", "cost": 1.83, "fiber": 5, "protein": 36, "carbs": 28, "fat": 27, "servings": 6, "calories": 500, "time": 45, "ingredients": ["2 lb bone-in chicken thighs", "1 lb potatoes", "3 carrots", "2 tbsp oil", "Salt and pepper"], "steps": ["Preheat oven to 425°F. Cut potatoes and carrots into similarly sized pieces.", "Toss vegetables with some oil and seasoning on a rimmed baking sheet. Coat chicken with remaining oil and seasoning.", "Arrange chicken and vegetables in a single layer, avoiding crowding.", "Roast about 40 minutes, turning vegetables halfway, until chicken reaches at least 165°F and potatoes are tender.", "Rest chicken briefly before serving."]},
+  {"name": "Baked barbecue chicken", "cost": 2.25, "fiber": 4, "protein": 40, "carbs": 42, "fat": 21, "servings": 4, "calories": 520, "time": 45, "ingredients": ["2 lb chicken drumsticks", "1 cup barbecue sauce", "4 ears corn"], "steps": ["Preheat oven to 400°F. Arrange drumsticks on a rimmed baking sheet.", "Bake 30 minutes; brush with barbecue sauce using a clean brush.", "Continue baking until thickest part reaches at least 165°F without touching bone.", "Meanwhile husk corn and boil 5–7 minutes until tender; drain and serve with chicken."]},
+  {"name": "Parmesan chicken", "cost": 2.75, "fiber": 3, "protein": 45, "carbs": 33, "fat": 21, "servings": 4, "calories": 500, "time": 35, "ingredients": ["1 1/2 lb chicken breast", "1 cup breadcrumbs", "1/2 cup Parmesan", "3 tbsp mayonnaise", "2 cups green beans"], "steps": ["Preheat oven to 425°F. Mix breadcrumbs and Parmesan in a shallow dish.", "Coat chicken evenly with mayonnaise, then press into crumb mixture. Discard coating that touched raw chicken.", "Place on a baking sheet and bake about 20–25 minutes until thickest part reaches 165°F.", "Trim and steam green beans 5–7 minutes until tender-crisp; serve alongside."]},
+  {"name": "Honey garlic chicken", "cost": 2.25, "fiber": 1, "protein": 34, "carbs": 60, "fat": 18, "servings": 4, "calories": 540, "time": 30, "ingredients": ["1 1/2 lb chicken thighs", "1/4 cup honey", "2 tbsp soy sauce", "3 garlic cloves", "1 tbsp oil", "1 cup rice"], "steps": ["Cook rice according to package directions; mince garlic and whisk honey with soy sauce.", "Heat oil over medium-high heat and brown chicken on both sides.", "Reduce to medium, add garlic and sauce, and simmer, turning chicken, until 165°F.", "If sauce thickens too quickly add a splash of water; serve chicken and sauce over rice."]},
+  {"name": "Chicken curry", "cost": 2.50, "fiber": 5, "protein": 33, "carbs": 62, "fat": 27, "servings": 4, "calories": 620, "time": 35, "ingredients": ["1 lb chicken breast", "1 onion", "2 tbsp curry powder", "1 can coconut milk", "1 tbsp oil", "1 cup rice"], "steps": ["Cook rice; dice onion and cut chicken into bite-size pieces.", "Heat oil over medium heat, soften onion 4 minutes, then add chicken and brown lightly.", "Stir in curry powder for 30 seconds, then add coconut milk.", "Simmer gently 10–15 minutes until chicken reaches 165°F and sauce thickens; serve over rice."]},
+  {"name": "Chickpea curry", "cost": 2.25, "fiber": 7, "protein": 31, "carbs": 58, "fat": 39, "servings": 4, "calories": 710, "time": 30, "ingredients": ["2 cans chickpeas", "1 onion", "2 tbsp curry powder", "1 can coconut milk", "1 can diced tomatoes", "1 cup rice", "1 tbsp oil"], "steps": ["Cook rice; dice onion and drain and rinse chickpeas.", "Heat oil over medium heat, soften onion 5 minutes and stir in curry powder for 30 seconds.", "Add chickpeas, tomatoes and coconut milk; stir well.", "Simmer uncovered about 15 minutes until sauce thickens; serve over rice."]},
+  {"name": "Pork chops and apples", "cost": 2.50, "fiber": 2, "protein": 32, "carbs": 19, "fat": 17, "servings": 4, "calories": 360, "time": 30, "ingredients": ["4 pork chops", "2 apples", "1 tbsp butter", "1 tbsp oil", "Salt and pepper"], "steps": ["Core and slice apples; pat chops dry and season with salt and pepper.", "Heat oil over medium-high heat; sear chops on both sides, then reduce heat and cook until 145°F.", "Transfer chops to a plate and rest at least 3 minutes.", "Melt butter in skillet and sauté apples 5–8 minutes until tender; serve with chops."]},
+  {"name": "Pulled pork sandwiches", "cost": 3.00, "fiber": 3, "protein": 25, "carbs": 55, "fat": 18, "servings": 4, "calories": 480, "time": 20, "ingredients": ["1 lb cooked pulled pork", "1/2 cup barbecue sauce", "4 buns", "2 cups coleslaw mix", "1/4 cup slaw dressing"], "steps": ["Combine cooked pork and barbecue sauce in a saucepan.", "Cover and heat over medium-low heat, stirring occasionally, until 165°F; add a splash of water if dry.", "Toss coleslaw mix with dressing in a separate bowl.", "Split buns and fill with hot pork and slaw."]},
+  {"name": "Ham and cheese sliders", "cost": 1.67, "fiber": 2, "protein": 20, "carbs": 35, "fat": 18, "servings": 6, "calories": 380, "time": 25, "ingredients": ["12 slider rolls", "1/2 lb deli ham", "6 slices Swiss", "2 tbsp butter"], "steps": ["Preheat oven to 350°F. Split slider rolls horizontally and arrange bottoms in a baking dish.", "Layer ham and Swiss evenly, then replace roll tops.", "Melt butter and brush over tops.", "Bake about 18 minutes until cheese melts and filling is steaming hot; separate sliders and serve."]},
+  {"name": "Sausage and cabbage skillet", "cost": 2.00, "fiber": 6, "protein": 19, "carbs": 19, "fat": 31, "servings": 4, "calories": 430, "time": 30, "ingredients": ["14 oz smoked sausage", "1 small cabbage", "1 onion", "1 tbsp oil"], "steps": ["Slice sausage, onion and cabbage into bite-size pieces.", "Heat oil over medium-high heat and brown sausage rounds for 4–5 minutes.", "Add onion and cabbage, reduce to medium and stir well.", "Cook about 15 minutes, stirring occasionally, until cabbage is tender and sausage is heated according to package directions."]},
+  {"name": "Beef stroganoff", "cost": 3.25, "fiber": 2, "protein": 34, "carbs": 52, "fat": 35, "servings": 4, "calories": 660, "time": 30, "ingredients": ["1 lb ground beef", "8 oz mushrooms", "2 cups broth", "8 oz egg noodles", "1/2 cup sour cream", "2 tbsp flour"], "steps": ["Cook egg noodles according to package directions and drain.", "Slice mushrooms; brown beef and mushrooms in a skillet until beef reaches 160°F.", "Stir in flour for 1 minute, then gradually add broth and simmer until thickened.", "Remove from heat and stir in sour cream until smooth; serve over noodles."]},
+  {"name": "Shepherd’s pie", "cost": 2.00, "fiber": 6, "protein": 24, "carbs": 36, "fat": 20, "servings": 6, "calories": 420, "time": 45, "ingredients": ["1 lb ground beef", "2 cups frozen vegetables", "1 cup gravy", "3 cups mashed potatoes"], "steps": ["Preheat oven to 400°F and prepare mashed potatoes if not already prepared.", "Brown beef in a skillet until 160°F, breaking it up; drain.", "Stir in vegetables and gravy and heat through.", "Spread filling in a baking dish, cover evenly with mashed potatoes and bake about 25 minutes until bubbling and hot throughout.", "Rest 5 minutes before serving."]},
+  {"name": "Taco salad", "cost": 2.75, "fiber": 5, "protein": 30, "carbs": 19, "fat": 36, "servings": 4, "calories": 520, "time": 20, "ingredients": ["1 lb ground beef", "2 tbsp taco seasoning", "1 head lettuce", "1 cup cheese", "2 tomatoes", "Tortilla chips"], "steps": ["Wash and chop lettuce and tomatoes; prepare cheese and chips.", "Brown beef over medium-high heat, breaking it up until 160°F; drain.", "Stir in taco seasoning and a splash of water if needed; simmer until coated.", "Divide lettuce among bowls and top with beef, tomatoes, cheese and crushed chips."]},
+  {"name": "Enchilada skillet", "cost": 2.75, "fiber": 7, "protein": 32, "carbs": 42, "fat": 20, "servings": 4, "calories": 480, "time": 30, "ingredients": ["2 cups cooked chicken", "1 can enchilada sauce", "6 corn tortillas", "1 can black beans", "1 cup cheese"], "steps": ["Shred cooked chicken, drain and rinse beans, and tear tortillas into bite-size pieces.", "Combine chicken, beans and enchilada sauce in a skillet over medium heat; simmer until chicken reaches 165°F.", "Stir in tortillas and cook 2–3 minutes until softened.", "Sprinkle cheese over top, cover and reduce heat until melted; serve."]},
+  {"name": "Burrito bowls", "cost": 2.25, "fiber": 9, "protein": 20, "carbs": 77, "fat": 21, "servings": 4, "calories": 580, "time": 30, "ingredients": ["1 cup rice", "1 can black beans", "1 cup corn", "1 cup salsa", "1 cup cheese", "1 avocado"], "steps": ["Cook rice according to package directions; drain and rinse beans.", "Warm beans and corn in a saucepan over medium heat, stirring occasionally.", "Dice avocado just before serving.", "Divide rice among bowls, add beans and corn, then top with salsa, cheese and avocado."]},
+  {"name": "Nacho dinner", "cost": 2.25, "fiber": 11, "protein": 20, "carbs": 76, "fat": 35, "servings": 4, "calories": 700, "time": 20, "ingredients": ["1 bag tortilla chips", "1 can refried beans", "2 cups cheese", "1 cup salsa", "Sour cream"], "steps": ["Preheat oven to 400°F. Spread chips in an even layer on a baking sheet.", "Spoon refried beans over chips and scatter cheese evenly.", "Bake about 8 minutes until cheese melts and beans are hot.", "Top with salsa and sour cream just before serving."]},
+  {"name": "Lemon baked salmon", "cost": 6.50, "fiber": 9, "protein": 36, "carbs": 9, "fat": 23, "servings": 4, "calories": 390, "time": 25, "ingredients": ["4 salmon fillets", "1 lemon", "2 tbsp butter", "1 lb asparagus"], "steps": ["Preheat oven to 400°F. Trim asparagus and pat salmon dry.", "Arrange salmon and asparagus on a rimmed baking sheet; distribute butter and lemon slices or juice over them.", "Bake about 12–18 minutes depending on thickness, until salmon reaches 145°F and asparagus is tender.", "Serve immediately with pan juices."]},
+  {"name": "Fish tacos", "cost": 3.50, "fiber": 4, "protein": 27, "carbs": 42, "fat": 17, "servings": 4, "calories": 430, "time": 25, "ingredients": ["1 lb white fish", "1 tbsp chili powder", "1 tbsp oil", "8 tortillas", "2 cups coleslaw mix", "Salsa"], "steps": ["Pat fish dry and coat with chili powder; prepare slaw and salsa.", "Heat oil over medium-high heat and cook fish about 3–5 minutes per side, until 145°F.", "Warm tortillas in a dry skillet or microwave.", "Flake fish into tortillas and top with slaw and salsa."]},
+  {"name": "Garlic shrimp pasta", "cost": 3.75, "fiber": 4, "protein": 33, "carbs": 66, "fat": 13, "servings": 4, "calories": 510, "time": 25, "ingredients": ["12 oz linguine", "1 lb peeled shrimp", "3 garlic cloves", "2 tbsp butter", "1 lemon"], "steps": ["Cook linguine according to package directions; reserve a little pasta water and drain.", "Mince garlic and pat shrimp dry. Melt butter over medium heat and cook garlic 30 seconds.", "Add shrimp and cook 2–3 minutes per side until firm and opaque throughout (145°F).", "Toss with pasta and lemon juice; loosen with reserved water if needed."]},
+  {"name": "Tuna melts", "cost": 2.00, "fiber": 3, "protein": 32, "carbs": 35, "fat": 26, "servings": 4, "calories": 500, "time": 15, "ingredients": ["2 cans tuna", "1/4 cup mayonnaise", "8 slices bread", "4 slices cheddar", "2 tbsp butter"], "steps": ["Drain tuna and mix with mayonnaise in a bowl.", "Divide tuna and cheese among bread slices and close sandwiches.", "Butter outer bread surfaces and heat skillet over medium-low heat.", "Toast 3–4 minutes per side until golden and cheese melts; serve warm."]},
+  {"name": "Fish sticks and potato wedges", "cost": 2.25, "fiber": 3, "protein": 24, "carbs": 52, "fat": 25, "servings": 4, "calories": 530, "time": 40, "ingredients": ["1 box fish sticks", "1 1/2 lb potatoes", "2 tbsp oil", "2 cups peas"], "steps": ["Preheat oven to 425°F or fish-stick package temperature. Cut potatoes into even wedges and toss with oil.", "Spread wedges on a baking sheet and roast 20 minutes, turning once.", "Add fish sticks on a separate tray or clear section and cook according to package directions until done.", "Warm peas according to package directions; serve with crisp wedges and fish."]},
+  {"name": "Vegetable frittata", "cost": 2.25, "fiber": 6, "protein": 21, "carbs": 20, "fat": 22, "servings": 4, "calories": 360, "time": 30, "ingredients": ["8 eggs", "1/4 cup milk", "2 cups chopped vegetables", "1 cup cheese", "1 tbsp oil"], "steps": ["Preheat oven to 375°F. Chop vegetables and whisk eggs with milk.", "Heat oil in an ovenproof skillet over medium heat and sauté vegetables until softened.", "Pour egg mixture over vegetables and sprinkle cheese evenly.", "Bake about 15 minutes until center is set and reaches 160°F; rest briefly and slice."]},
+  {"name": "Pancakes and sausage", "cost": 2.75, "fiber": 6, "protein": 19, "carbs": 73, "fat": 21, "servings": 4, "calories": 560, "time": 25, "ingredients": ["2 cups pancake mix", "1 1/2 cups water", "12 breakfast sausage links", "Syrup"], "steps": ["Cook sausage links in a skillet according to package directions, turning until 160°F (165°F for poultry sausage).", "Mix pancake mix and water just until combined; small lumps are fine.", "Heat a nonstick skillet over medium heat and pour batter in portions.", "Flip when bubbles form and edges set; cook other side until golden. Serve with sausage and syrup."]},
+  {"name": "French bread pizza", "cost": 2.00, "fiber": 2, "protein": 24, "carbs": 72, "fat": 23, "servings": 4, "calories": 590, "time": 20, "ingredients": ["1 loaf French bread", "1 cup pizza sauce", "2 cups mozzarella", "Pepperoni"], "steps": ["Preheat oven to 425°F. Slice French bread lengthwise and place cut sides up on a baking sheet.", "Spread pizza sauce evenly, then add mozzarella and pepperoni.", "Bake about 10 minutes until cheese bubbles and bread is crisp.", "Rest 2 minutes, slice and serve."]},
+  {"name": "Flatbread veggie pizza", "cost": 2.25, "fiber": 4, "protein": 22, "carbs": 54, "fat": 22, "servings": 4, "calories": 500, "time": 20, "ingredients": ["4 naan", "1/2 cup pesto", "1 bell pepper", "2 cups spinach", "1 cup mozzarella"], "steps": ["Preheat oven to 425°F. Slice bell pepper thinly and wash and dry spinach.", "Place naan on a baking sheet and spread with pesto.", "Distribute pepper, spinach and mozzarella evenly.", "Bake about 10 minutes until cheese melts and edges crisp; slice and serve."]},
+  {"name": "Caprese chicken", "cost": 3.25, "fiber": 2, "protein": 47, "carbs": 8, "fat": 20, "servings": 4, "calories": 400, "time": 30, "ingredients": ["1 1/2 lb chicken breast", "2 tomatoes", "4 slices mozzarella", "1/4 cup pesto", "1 tbsp oil"], "steps": ["Pat chicken dry; slice tomatoes and prepare mozzarella.", "Heat oil in a skillet over medium-high heat and brown chicken on both sides; reduce heat and cook until 165°F.", "Spread pesto over chicken and top with tomato and mozzarella.", "Cover over low heat for 1–2 minutes until cheese melts; serve."]},
+  {"name": "Black bean burgers", "cost": 2.75, "fiber": 3, "protein": 19, "carbs": 69, "fat": 11, "servings": 4, "calories": 450, "time": 30, "ingredients": ["2 cans black beans", "1/2 cup breadcrumbs", "1 egg", "1 tsp cumin", "1 tbsp oil", "4 buns"], "steps": ["Drain, rinse and pat beans dry; mash in a bowl, leaving some texture.", "Mix with breadcrumbs, egg and cumin; shape evenly sized patties.", "Heat oil over medium heat and cook patties 4–5 minutes per side until firm and centers reach 160°F.", "Serve on buns."]},
+  {"name": "Veggie stir-fry noodles", "cost": 2.00, "fiber": 3, "protein": 11, "carbs": 68, "fat": 9, "servings": 4, "calories": 400, "time": 20, "ingredients": ["3 packs ramen noodles", "4 cups vegetables", "3 tbsp soy sauce", "1 tbsp honey", "1 tbsp oil"], "steps": ["Cook ramen noodles without seasoning packets, then drain.", "Chop vegetables into bite-size pieces; whisk soy sauce and honey.", "Heat oil over medium-high heat and stir-fry vegetables 4–6 minutes until crisp-tender.", "Add noodles and sauce and toss 1–2 minutes until hot."]},
+  {"name": "Stuffed pepper skillet", "cost": 1.50, "fiber": 2, "protein": 30, "carbs": 32, "fat": 28, "servings": 4, "calories": 500, "time": 35, "ingredients": ["1 lb ground beef", "3 bell peppers", "1 can diced tomatoes", "1 cup instant rice", "1 cup broth", "1 cup cheese"], "steps": ["Dice bell peppers and measure rice and broth.", "Brown beef in a large skillet until 160°F; drain grease.", "Add peppers, tomatoes, instant rice and broth; bring to a simmer.", "Cover and cook about 15 minutes or until rice is tender, checking liquid as needed.", "Sprinkle cheese over top and cover until melted."]},
+  {"name": "Chicken Caesar wraps", "cost": 2.75, "fiber": 12, "protein": 34, "carbs": 28, "fat": 28, "servings": 4, "calories": 500, "time": 15, "ingredients": ["2 cups cooked chicken", "4 large tortillas", "3 cups romaine", "1/3 cup Caesar dressing", "Parmesan"], "steps": ["Chop washed romaine and shred or dice cooked chicken.", "Toss chicken, lettuce, dressing and Parmesan in a bowl.", "Warm tortillas briefly so they bend without tearing.", "Divide filling among tortillas, fold sides inward and roll tightly; serve immediately."]},
+  {"name": "Ground beef tacos", "cost": 2.75, "fiber": 7, "protein": 26, "carbs": 41, "fat": 20, "servings": 4, "calories": 450, "time": 25, "ingredients": ["1 lb ground beef", "2 tbsp taco seasoning", "1/2 cup water", "8 taco shells", "Lettuce, tomato and cheese"], "steps": ["Prepare lettuce, tomato and cheese; warm shells according to package directions.", "Brown beef over medium-high heat, breaking it up until 160°F; drain.", "Add taco seasoning and water, stir and simmer 5 minutes until thickened.", "Divide beef among shells and add toppings."]},
+  {"name": "Sheet pan sausage and vegetables", "cost": 2.50, "fiber": 6, "protein": 20, "carbs": 38, "fat": 32, "servings": 4, "calories": 520, "time": 35, "ingredients": ["14 oz smoked sausage", "1 lb potatoes", "2 cups broccoli", "2 tbsp oil", "Salt and pepper"], "steps": ["Preheat oven to 425°F. Cut potatoes into small even pieces and broccoli into florets; slice sausage.", "Toss potatoes with half the oil and roast 15 minutes on a rimmed baking sheet.", "Add sausage, broccoli and remaining oil; spread evenly.", "Roast another 15 minutes or until vegetables are tender and sausage is heated according to package directions; season and serve."]},
+  {"name": "Chicken quesadillas", "cost": 2.50, "fiber": 3, "protein": 34, "carbs": 44, "fat": 33, "servings": 4, "calories": 610, "time": 20, "ingredients": ["4 large tortillas", "2 cups cooked chicken", "2 cups shredded cheese", "Salsa"], "steps": ["Shred cooked chicken and prepare cheese and salsa.", "Distribute chicken and cheese over half of each tortilla and fold.", "Heat a skillet over medium heat and cook quesadillas in batches about 3 minutes per side until golden and chicken reaches 165°F.", "Rest briefly, slice into wedges and serve with salsa."]},
+  {"name": "Black bean soup", "cost": 2.25, "fiber": 4, "protein": 15, "carbs": 50, "fat": 7, "servings": 4, "calories": 320, "time": 30, "ingredients": ["2 cans black beans (15 oz each)", "1 onion", "2 cups vegetable broth", "1 cup salsa", "1 tsp cumin", "1 tbsp oil"], "steps": ["Dice onion and measure cumin, broth and salsa.", "Heat oil in a pot over medium heat and soften onion 5 minutes.", "Add beans with liquid, broth, salsa and cumin; bring to a simmer.", "Cook 20 minutes, stirring occasionally; mash some beans against the pot to thicken.", "Serve hot."]},
+  {"name": "Spaghetti with meat sauce", "cost": 1.33, "fiber": 4, "protein": 26, "carbs": 68, "fat": 12, "servings": 6, "calories": 480, "time": 30, "ingredients": ["12 oz spaghetti", "1 lb ground beef", "1 jar pasta sauce (24 oz)"], "steps": ["Bring a large pot of water to a boil and cook spaghetti according to package directions.", "Brown beef in a skillet over medium-high heat, breaking it up until 160°F; drain.", "Add pasta sauce and simmer gently 10 minutes, stirring occasionally.", "Drain spaghetti and divide among plates; spoon sauce over pasta."]},
+  {"name": "Egg and vegetable scramble", "cost": 3.50, "fiber": 8, "protein": 17, "carbs": 4, "fat": 21, "servings": 4, "calories": 270, "time": 15, "ingredients": ["8 eggs", "1 bell pepper", "2 cups spinach", "1 tbsp butter", "Salt", "4 slices bread"], "steps": ["Dice bell pepper, wash spinach and whisk eggs with salt.", "Melt butter in a skillet over medium heat and cook pepper 4 minutes.", "Add spinach and stir until wilted.", "Reduce heat to medium-low, add eggs and stir gently until fully set (160°F).", "Toast bread and serve alongside."]},
+  {"name": "Chicken and rice skillet", "cost": 1.50, "fiber": 13, "protein": 28, "carbs": 34, "fat": 16, "servings": 6, "calories": 390, "time": 40, "ingredients": ["1 1/2 lb boneless chicken thighs", "1 cup long-grain white rice", "2 cups chicken broth", "2 cups frozen vegetables", "1 tbsp oil", "Salt and pepper"], "steps": ["Pat chicken dry and season; heat oil in a deep skillet over medium-high heat.", "Brown chicken on both sides and transfer to a plate.", "Add rice and broth, stir, return chicken and bring to a simmer. Cover and cook on low about 20 minutes.", "Add frozen vegetables, cover and cook 5 minutes more or until rice is tender and chicken reaches 165°F.", "Rest covered briefly and serve."]},
+  {"name": "Tuna pasta salad", "cost": 1.50, "fiber": 4, "protein": 28, "carbs": 62, "fat": 18, "servings": 4, "calories": 520, "time": 25, "ingredients": ["8 oz pasta", "2 cans tuna (5 oz each)", "1/2 cup mayonnaise", "1 cup frozen peas", "Salt and pepper"], "steps": ["Cook pasta according to package directions, adding peas for the last 2 minutes.", "Drain and rinse under cold water until cool; drain thoroughly.", "Drain tuna and flake into a bowl with pasta, peas and mayonnaise.", "Season with salt and pepper; chill until serving and refrigerate leftovers promptly."]},
+  {"name": "Loaded baked potatoes", "cost": 1.25, "fiber": 2, "protein": 19, "carbs": 63, "fat": 17, "servings": 4, "calories": 480, "time": 20, "ingredients": ["4 russet potatoes", "1 can chili (15 oz)", "1 cup shredded cheese", "Sour cream"], "steps": ["Scrub potatoes, pierce several times with a fork and place on a microwave-safe plate.", "Microwave about 10–15 minutes, turning halfway, until fork-tender; cook in batches if needed.", "Heat chili in a saucepan or microwave-safe bowl until hot.", "Split potatoes carefully, fluff interiors and top with chili, cheese and sour cream."]},
+  {"name": "Grilled cheese and tomato soup", "cost": 1.75, "fiber": 6, "protein": 24, "carbs": 67, "fat": 26, "servings": 4, "calories": 600, "time": 20, "ingredients": ["8 slices bread", "8 slices cheese", "2 tbsp butter", "2 cans tomato soup", "Milk or water"], "steps": ["Prepare tomato soup according to can directions using milk or water; heat gently.", "Place cheese between bread slices and butter the outside surfaces.", "Heat skillet over medium-low heat and toast sandwiches about 3 minutes per side until golden and melted.", "Serve sandwiches with hot soup."]},
+  { name: "Bean and cheese quesadillas", "cost": 2.25, "fiber": 11, "protein": 17, "carbs": 70, "fat": 10, "servings": 4, "calories": 440, time: 15,
+    ingredients: ["4 tortillas", "1 can black beans", "1 cup shredded cheese", "Salsa"],
+    steps: ["Drain and rinse beans, then mash with a fork.", "Spread beans and cheese evenly over half the tortillas and top with remaining tortillas.", "Heat a skillet over medium heat and cook in batches about 3 minutes per side until golden and cheese melts.", "Rest briefly, cut into wedges and serve with salsa."] },
+  { name: "Garlic tomato pasta", "cost": 1.00, "fiber": 5, "protein": 13, "carbs": 62, "fat": 16, "servings": 4, "calories": 440, time: 25,
+    ingredients: ["12 oz spaghetti", "1 can crushed tomatoes (28 oz)", "3 garlic cloves", "2 tbsp olive oil", "Salt"],
+    steps: ["Cook spaghetti in salted boiling water according to package directions; reserve a little pasta water.", "Mince garlic and heat olive oil over medium-low heat. Stir garlic for about 1 minute without browning.", "Add crushed tomatoes and salt; simmer gently 10 minutes, stirring occasionally.", "Drain pasta and toss with sauce; add reserved water if needed and serve."] },
+  { name: "Vegetable fried rice", "cost": 1.33, "fiber": 4, "protein": 10, "carbs": 55, "fat": 12, "servings": 3, "calories": 370, time: 20,
+    ingredients: ["3 cups cold cooked rice", "2 cups frozen mixed vegetables", "2 eggs", "2 tbsp soy sauce", "1 tbsp oil"],
+    steps: ["Use chilled cooked rice that has been refrigerated promptly; break up clumps and beat eggs in a bowl.", "Heat oil in a large skillet over medium-high heat and cook frozen vegetables about 5 minutes.", "Push vegetables aside, add eggs and scramble until fully set.", "Add rice and soy sauce and stir-fry until evenly hot and rice reaches 165°F; serve immediately."] }
+];
+
+let current = -1;
+
+// Resize the number at the start of an ingredient, such as "1 1/2 lb chicken".
+function scale(item, recipe) {
+  const match = item.match(/^(\d+ \d+\/\d+|\d+\/\d+|\d+)(?= )/);
+  if (!match) return item; // "Salt" and similar lines stay as written
+  const value = match[0].split(" ").reduce((sum, part) => {
+    const [top, bottom] = part.split("/");
+    return sum + Number(top) / Number(bottom || 1);
+  }, 0);
+  const wanted = Number(document.getElementById("people").value);
+  const amount = value * wanted / recipe.servings;
+
+  // Round to the nearest eighth or third, whichever is closer.
+  const eighths = Math.max(1, Math.round(amount * 8)) / 8;
+  const thirds = Math.round(amount * 3) / 3;
+  const rounded = thirds && Math.abs(thirds - amount) < Math.abs(eighths - amount) ? thirds : eighths;
+  let whole = Math.floor(rounded + 0.001);
+  const rest = rounded - whole;
+  const names = [[1/8,"1/8"],[1/4,"1/4"],[1/3,"1/3"],[3/8,"3/8"],[1/2,"1/2"],[5/8,"5/8"],[2/3,"2/3"],[3/4,"3/4"],[7/8,"7/8"]];
+  const fraction = (names.find(n => Math.abs(n[0] - rest) < 0.01) || [])[1];
+  const number = [whole || "", fraction || ""].join(" ").trim();
+
+  const words = item.slice(match[0].length)
+    .replace(/^ (cup|can|jar|pack|packet|box|bag)s?\b/, (all, unit) =>
+      " " + unit + (rounded > 1 ? (unit === "box" ? "es" : "s") : ""));
+  return number + words;
+}
+
+// 2. Fill a list on the page.
+function fillList(id, items) {
+  const list = document.getElementById(id);
+  list.replaceChildren(...items.map(text => {
+    const li = document.createElement("li");
+    li.textContent = text;
+    return li;
+  }));
+}
+
+// 4. Your week: up to 7 saved dinners, remembered by the browser.
+let week = [];
+try {
+  const saved = JSON.parse(localStorage.getItem("week")) || [];
+  week = saved.filter(name => recipes.some(r => r.name === name)).slice(0, 7);
+} catch (e) {}
+
+function show(index) {
+  current = index;
+  const r = recipes[current];
+  document.getElementById("name").textContent = r.name;
+  document.getElementById("time").textContent = "About " + r.time + " minutes. Serves " + document.getElementById("people").value + ", about " + r.calories + " calories per serving." +
+    " Protein " + r.protein + " g, carbs " + r.carbs + " g, fat " + r.fat + " g, fiber " + r.fiber + " g." +
+    " Estimated cost $" + (r.cost * document.getElementById("people").value).toFixed(2) + " ($" + r.cost.toFixed(2) + " per serving).";
+  fillList("ingredients", r.ingredients.map(item => scale(item, r)));
+  fillList("steps", r.steps);
+  updateSaveButton();
+}
+
+function updateSaveButton() {
+  const button = document.getElementById("save");
+  const saved = week.includes(recipes[current].name);
+  button.disabled = saved || week.length >= 7;
+  button.textContent = saved ? "Saved to this week" : week.length >= 7 ? "Week is full" : "Save to this week";
+}
+
+function makeButton(text, action) {
+  const button = document.createElement("button");
+  button.textContent = text;
+  button.addEventListener("click", action);
+  return button;
+}
+
+// Store packages: [match, name on list, price, how much one package holds].
+// "" means a simple count. Change these to match your store.
+const PRODUCTS = [
+ [/stir-fry vegetables|chopped veg|^vegetables|mixed veg|frozen veg/,"Frozen vegetables, 16 oz bag",2,{cup:4}],
+ [/stir-fry sauce/,"Stir-fry sauce, bottle",3,{cup:1.5}],
+ [/olive oil/,"Olive oil, bottle",6,{cup:2}],
+ [/\boil\b/,"Cooking oil, bottle",4,{cup:3}],
+ [/instant rice/,"Instant rice, box",2.5,{cup:4}],
+ [/\brice\b/,"White rice, 2 lb bag",2.5,{cup:5}],
+ [/flank/,"Flank steak, per lb",10,{lb:1}],
+ [/cooked chicken/,"Cooked chicken, 1 lb",7,{cup:3}],
+ [/drumstick/,"Chicken drumsticks, per lb",2,{lb:1}],
+ [/bone-in chicken/,"Bone-in chicken thighs, per lb",2.5,{lb:1}],
+ [/chicken thigh/,"Boneless chicken thighs, per lb",4,{lb:1}],
+ [/chicken breast/,"Chicken breast, per lb",4,{lb:1}],
+ [/ground turkey/,"Ground turkey, 1 lb",4.5,{lb:1}],
+ [/ground beef/,"Ground beef, 1 lb",6,{lb:1}],
+ [/meatballs/,"Frozen meatballs, 1 lb bag",5,{lb:1}],
+ [/pulled pork/,"Cooked pulled pork, 1 lb",8,{lb:1}],
+ [/pork chop/,"Pork chops, each",2,{"":1}],
+ [/salmon/,"Salmon fillets, each",3.5,{"":1}],
+ [/white fish/,"White fish, 1 lb",7,{lb:1}],
+ [/shrimp/,"Peeled shrimp, 1 lb bag",9,{lb:1}],
+ [/tuna/,"Tuna, 5 oz can",1.25,{can:1}],
+ [/smoked sausage/,"Smoked sausage, 14 oz",4,{oz:14}],
+ [/breakfast sausage/,"Breakfast sausage, 12 links",4,{"":12}],
+ [/deli ham/,"Deli ham, 1 lb",6,{lb:1}],
+ [/pepperoni/,"Pepperoni, pack",3,{"":1}],
+ [/fish sticks/,"Fish sticks, box",5,{box:1}],
+ [/egg noodles/,"Egg noodles, 12 oz bag",2,{oz:12}],
+ [/lasagna/,"Lasagna noodles, box of 16",2,{"":16}],
+ [/ramen/,"Ramen noodles, single pack",.35,{pack:1}],
+ [/ziti|elbow|fettuccine|penne|linguine|spaghetti|\bpasta$|small pasta/,"Pasta, 16 oz box",1.5,{lb:1,cup:4}],
+ [/Alfredo/,"Alfredo sauce, jar",3,{jar:1}],
+ [/pasta sauce/,"Pasta sauce, 24 oz jar",2.5,{jar:1}],
+ [/pizza sauce/,"Pizza sauce, jar",2,{cup:1.75}],
+ [/enchilada/,"Enchilada sauce, can",2,{can:1}],
+ [/tomato soup/,"Tomato soup, can",1.25,{can:1}],
+ [/diced tomatoes with/,"Diced tomatoes with chiles, can",1.25,{can:1}],
+ [/diced tomatoes/,"Diced tomatoes, can",1,{can:1}],
+ [/crushed tomatoes/,"Crushed tomatoes, 28 oz can",2,{can:1}],
+ [/tomato sauce/,"Tomato sauce, 15 oz can",1,{cup:1.75}],
+ [/kidney/,"Kidney beans, can",1,{can:1}],
+ [/black beans/,"Black beans, can",1,{can:1}],
+ [/white beans/,"White beans, can",1,{can:1}],
+ [/refried/,"Refried beans, can",1.25,{can:1}],
+ [/lentils/,"Dried lentils, 1 lb bag",2,{cup:2.25}],
+ [/chickpeas/,"Chickpeas, can",1,{can:1}],
+ [/coconut/,"Coconut milk, can",2,{can:1}],
+ [/chili \(/,"Canned chili, 15 oz",2,{can:1}],
+ [/broth/,"Broth, 32 oz carton",2,{cup:4}],
+ [/buttermilk|\bmilk/,"Milk, half gallon",2.5,{cup:8}],
+ [/sour cream/,"Sour cream, 16 oz",2.5,{cup:2}],
+ [/butter/,"Butter, 1 lb",4.5,{cup:2}],
+ [/eggs?$/,"Eggs, dozen",3,{"":12}],
+ [/Parmesan/,"Parmesan, 8 oz",4,{cup:2}],
+ [/slices mozzarella|slices (cheese|cheddar|Swiss)/,"Sliced cheese, 12 slices",3,{slice:12}],
+ [/mozzarella|cheddar|cheese/,"Shredded cheese, 8 oz bag",2.5,{cup:2}],
+ [/slider rolls/,"Slider rolls, 12 pack",4,{"":12}],
+ [/sub rolls/,"Sub rolls, 6 pack",3,{"":6}],
+ [/buns/,"Buns, 8 pack",2.5,{"":8}],
+ [/large tortillas/,"Large tortillas, 8 pack",3,{"":8}],
+ [/corn tortillas/,"Corn tortillas, 30 pack",2.5,{"":30}],
+ [/tortilla chips|Tortilla chips/,"Tortilla chips, bag",3,{bag:1}],
+ [/taco shells/,"Taco shells, 12 pack",2.5,{"":12}],
+ [/tortillas/,"Tortillas, 10 pack",3,{"":10}],
+ [/French bread/,"French bread, loaf",2,{loaf:1}],
+ [/bread$/,"Sandwich bread, 20 slices",2.5,{slice:20}],
+ [/naan/,"Naan, 4 pack",3.5,{"":4}],
+ [/breadcrumbs/,"Breadcrumbs, canister",2,{cup:4}],
+ [/pancake/,"Pancake mix, box",3,{cup:7}],
+ [/syrup/i,"Syrup, bottle",3,{"":1}],
+ [/flour/,"Flour, 5 lb bag",3,{cup:18}],
+ [/brown sugar/,"Brown sugar, 2 lb bag",2.5,{cup:4}],
+ [/cornstarch/,"Cornstarch, box",2,{cup:3}],
+ [/soy sauce/,"Soy sauce, 15 oz bottle",2.5,{cup:1.875}],
+ [/honey/,"Honey, 12 oz bottle",4,{cup:1}],
+ [/ketchup/,"Ketchup, bottle",3,{cup:2}],
+ [/mustard/,"Mustard, bottle",1.5,{cup:1}],
+ [/mayonnaise/,"Mayonnaise, jar",4.5,{cup:3.75}],
+ [/barbecue/,"Barbecue sauce, bottle",2.5,{cup:2}],
+ [/pesto/,"Pesto, jar",4,{cup:.75}],
+ [/slaw dressing/,"Slaw dressing, bottle",3,{cup:1.5}],
+ [/Caesar/,"Caesar dressing, bottle",3,{cup:2}],
+ [/salsa/i,"Salsa, 16 oz jar",3,{cup:2}],
+ [/gravy/,"Gravy, jar",2.5,{cup:1.5}],
+ [/mashed/,"Refrigerated mashed potatoes, 24 oz",4,{cup:3}],
+ [/fajita|taco seasoning/,"Seasoning packet",1,{packet:1,tbsp:2}],
+ [/chili powder/,"Chili powder, jar",2,{tbsp:9}],
+ [/curry/,"Curry powder, jar",3,{tbsp:8}],
+ [/cumin/,"Cumin, jar",2,{tsp:20}],
+ [/garlic powder/,"Garlic powder, jar",2,{tsp:25}],
+ [/garlic cloves/,"Garlic, 1 head",.75,{"":10}],
+ [/salt/i,"Salt, container",1,{tsp:120}],
+ [/^pepper$/,"Black pepper, jar",2.5,{"":1}],
+ [/bell pepper/,"Bell peppers, each",1,{"":1}],
+ [/onion/,"Onions, each",.75,{"":1}],
+ [/carrots/,"Carrots, 2 lb bag",2,{"":12}],
+ [/celery/,"Celery, bunch",2,{"":9}],
+ [/zucchini/,"Zucchini, each",1,{"":1}],
+ [/russet/,"Russet potatoes, each",.8,{"":1}],
+ [/potatoes/,"Potatoes, 5 lb bag",4,{lb:5}],
+ [/broccoli/,"Broccoli, 12 oz bag",2.5,{cup:4}],
+ [/green beans/,"Green beans, 1 lb",2.5,{cup:4}],
+ [/peas/,"Frozen peas, 16 oz",1.75,{cup:3.5}],
+ [/ears corn/,"Corn on the cob, each",.6,{ear:1}],
+ [/corn$/,"Frozen corn, 16 oz",1.75,{cup:3.5}],
+ [/spinach/,"Spinach, 10 oz bag",3,{cup:8}],
+ [/coleslaw/,"Coleslaw mix, 16 oz",2,{cup:6}],
+ [/cabbage/,"Cabbage, head",2.5,{"":1}],
+ [/mushrooms/,"Mushrooms, 8 oz",2.5,{oz:8}],
+ [/romaine/,"Romaine, 3 hearts",3.5,{cup:9}],
+ [/lettuce/i,"Lettuce, head",2,{"":1,head:1}],
+ [/tomato(es)?$/i,"Tomatoes, each",.75,{"":1}],
+ [/avocado/,"Avocados, each",1,{"":1}],
+ [/apples/,"Apples, each",.8,{"":1}],
+ [/lemon/,"Lemons, each",.7,{"":1}],
+ [/asparagus/,"Asparagus, 1 lb",4,{lb:1}]
+];
+const CUPS = { cup: 1, tbsp: 1/16, tsp: 1/48 };
+
+// Turn "1 1/2 cups milk" into how much of which package.
+function readItem(text) {
+  const match = text.match(/^(\d+ \d+\/\d+|\d+\/\d+|\d+)(?: (\d+\/\d+))? /);
+  let amount = 0, rest = text;
+  if (match) {
+    amount = match[0].trim().split(" ").reduce((sum, p) => {
+      const [a, b] = p.split("/");
+      return sum + a / (b || 1);
+    }, 0);
+    rest = text.slice(match[0].length);
+  }
+  const unitMatch = rest.match(/^(lb|oz|cup|tbsp|tsp|can|jar|packet|pack|box|bag|slice|head|loaf|ear)(es|s)? /);
+  const unit = unitMatch ? unitMatch[1] : "";
+  if (unitMatch) rest = rest.slice(unitMatch[0].length);
+  // Slices and ears name the product, so put them back before matching.
+  const name = unit === "slice" && !/bread/.test(rest) ? "slices " + rest : unit === "ear" ? "ears " + rest : rest;
+  const product = PRODUCTS.find(p => new RegExp(p[0].source, "i").test(name));
+  let packs = 0; // stays 0 when no amount is given
+  if (product && amount) {
+    const holds = product[3];
+    if (holds[unit]) packs = amount / holds[unit];
+    else if (unit === "oz" && holds.lb) packs = amount / 16 / holds.lb;
+    else {
+      const base = Object.keys(holds).find(u => CUPS[u]);
+      if (base && CUPS[unit]) packs = amount * CUPS[unit] / (holds[base] * CUPS[base]);
+      else { packs = 1; if (window.problems) window.problems.push(text); }
+    }
+  }
+  if (!product && window.problems) window.problems.push(text);
+  return { product, packs };
+}
+
+let pantry = [];
+try { pantry = JSON.parse(localStorage.getItem("pantry")) || []; } catch (e) {}
+
+function showGroceries() {
+  const needs = new Map();
+  week.forEach(name => {
+    const r = recipes.find(x => x.name === name);
+    r.ingredients.forEach(original => {
+      const parts = /^(Lettuce|Salt and)/.test(original) ? original.split(/, | and /) : [original];
+      parts.forEach(part => {
+        if (/water$/.test(part) && !/Milk/.test(part)) return;
+        const text = scale(part, r);
+        const found = readItem(text.replace("Milk or water", "milk"));
+        const label = found.product ? found.product[1] : text;
+        const need = needs.get(label) || { packs: 0, price: found.product ? found.product[2] : 0, uses: [] };
+        need.packs += found.packs;
+        need.uses.push(text);
+        needs.set(label, need);
+      });
+    });
+  });
+
+  let total = 0;
+  const lines = [...needs].sort((a, b) => a[0].localeCompare(b[0])).map(([label, need]) => {
+    const count = Math.max(1, Math.ceil(need.packs - 0.001));
+    const cost = count * need.price;
+    const li = document.createElement("li");
+    const box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = pantry.includes(label);
+    box.addEventListener("change", () => {
+      pantry = box.checked ? [...pantry, label] : pantry.filter(x => x !== label);
+      try { localStorage.setItem("pantry", JSON.stringify(pantry)); } catch (e) {}
+      showGroceries();
+    });
+    if (!box.checked) total += cost;
+    const tag = document.createElement("label");
+    tag.append(box, " Buy " + count + ": " + label + ", $" + cost.toFixed(2) + " (for " + need.uses.join(" + ") + ")");
+    li.append(tag);
+    return li;
+  });
+  document.getElementById("grocery").replaceChildren(...lines);
+  document.getElementById("total").textContent =
+    "Estimated to buy: $" + total.toFixed(2) + ". Check off anything you already have.";
+}
+
+const expandedMeals = new Set();
+function showWeek() {
+  showGroceries();
+  showNutrition();
+  for (const name of expandedMeals) if (!week.includes(name)) expandedMeals.delete(name);
+  document.getElementById("count").textContent = "This week: " + week.length + " of 7";
+  document.getElementById("expandWeek").disabled = !week.length;
+  document.getElementById("collapseWeek").disabled = !week.length;
+  document.getElementById("week").replaceChildren(...week.map((name, index) => {
+    const r = recipes.find(recipe => recipe.name === name);
+    const servings = Number(document.getElementById("people").value);
+    const li = document.createElement("li");
+    const heading = document.createElement("div"); heading.className = "meal-heading";
+    const title = document.createElement("div"); title.className = "meal-title";
+    title.textContent = `${index + 1}. ${name}`;
+    const meta = document.createElement("small"); meta.className = "meal-meta";
+    meta.textContent = `${r.time} min · ${servings} servings · $${(r.cost * servings).toFixed(2)} estimated`;
+    title.append(meta);
+    const controls = document.createElement("div"); controls.className = "meal-controls";
+    const detail = document.createElement("div"); detail.className = "meal-detail";
+    detail.id = `saved-recipe-${index}`;
+    const view = makeButton("View recipe", () => {
+      if (expandedMeals.has(name)) expandedMeals.delete(name); else expandedMeals.add(name);
+      sync();
+    });
+    view.setAttribute("aria-controls", detail.id);
+    function sync() {
+      const open = expandedMeals.has(name);
+      detail.hidden = !open;
+      view.textContent = open ? "Hide recipe" : "View recipe";
+      view.setAttribute("aria-expanded", String(open));
+    }
+    const remove = makeButton("Remove", () => { expandedMeals.delete(name); week = week.filter(n => n !== name); storeWeek(); });
+    controls.append(view, remove); heading.append(title, controls);
+    const summary = document.createElement("p"); summary.className = "meal-summary";
+    summary.textContent = `Per serving: ${r.calories} kcal · Protein ${r.protein} g · Carbs ${r.carbs} g · Fat ${r.fat} g · Fiber ${r.fiber} g · $${r.cost.toFixed(2)}`;
+    const grid = document.createElement("div"); grid.className = "recipe-grid";
+    function column(label, tag, className, items) {
+      const col = document.createElement("div");
+      const h = document.createElement("h3"); h.textContent = label;
+      const list = document.createElement(tag); list.className = className;
+      items.forEach(item => { const line = document.createElement("li"); line.textContent = item; list.append(line); });
+      col.append(h, list); return col;
+    }
+    grid.append(column("Ingredients", "ul", "meal-ingredients", r.ingredients.map(item => scale(item, r))), column("Cooking instructions", "ol", "meal-steps", r.steps));
+    detail.append(summary, grid); li.append(heading, detail); sync();
+    return li;
+  }));
+  updateSaveButton();
+}
+document.getElementById("expandWeek").addEventListener("click", () => { week.forEach(name => expandedMeals.add(name)); showWeek(); });
+document.getElementById("collapseWeek").addEventListener("click", () => { expandedMeals.clear(); showWeek(); });
+
+function storeWeek() {
+  try { localStorage.setItem("week", JSON.stringify(week)); } catch (e) {}
+  showWeek();
+}
+
+// Pick a random dinner that isn't showing and isn't already saved.
+function spin() {
+  const choices = recipes.map((r, i) => i).filter(i => i !== current && !week.includes(recipes[i].name));
+  if (choices.length) show(choices[Math.floor(Math.random() * choices.length)]);
+}
+// Search recipes by name or ingredient.
+const searchInput = document.getElementById("recipeSearch");
+const searchResults = document.getElementById("searchResults");
+
+function searchRecipes() {
+  const query = searchInput.value.toLowerCase().trim();
+
+  searchResults.replaceChildren();
+
+  if (query === "") return;
+
+  const matches = recipes.filter(recipe =>
+    recipe.name.toLowerCase().includes(query) ||
+    recipe.ingredients.some(ingredient =>
+      ingredient.toLowerCase().includes(query)
+    )
+  );
+
+  if (matches.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "No recipes found.";
+    searchResults.appendChild(li);
+    return;
+  }
+
+  matches.forEach(recipe => {
+    const li = document.createElement("li");
+
+    const button = makeButton(
+      recipe.name + " — " + recipe.time + " min",
+      () => {
+        show(recipes.indexOf(recipe));
+        searchInput.value = "";
+        searchResults.replaceChildren();
+      }
+    );
+
+    li.appendChild(button);
+    searchResults.appendChild(li);
+  });
+}
+
+searchInput.addEventListener("input", searchRecipes);
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function openTab(name) {
+  tabs.forEach(tab => {
+    const active = tab.dataset.tab === name;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+  });
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => openTab(tab.dataset.tab));
+  tab.addEventListener("keydown", event => {
+    let next;
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (index + tabs.length - 1) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    openTab(tabs[next].dataset.tab);
+    tabs[next].focus();
+  });
+});
+function showNutrition() {
+  const meals = week.map(name => recipes.find(r => r.name === name)).filter(Boolean);
+  const metrics = [["calories","Calories","kcal"],["protein","Protein","g"],["carbs","Carbohydrates","g"],["fat","Fat","g"],["fiber","Fiber","g"]];
+  const totals = Object.fromEntries(metrics.map(([key]) => [key, meals.reduce((sum,r) => sum + r[key],0)]));
+  document.getElementById("nutritionSummary").textContent = meals.length ? `${meals.length} of 7 dinners planned. Averages include saved dinners only.` : "Save dinners in Recipes to see your nutrition dashboard.";
+  function cards(id, divisor) {
+    document.getElementById(id).replaceChildren(...metrics.map(([key,label,unit]) => {
+      const card = document.createElement("div"); card.className = "stat";
+      const caption = document.createElement("small"); caption.textContent = label;
+      const value = document.createElement("strong"); value.textContent = meals.length ? `${(totals[key]/divisor).toFixed(key === "calories" ? 0 : 1)} ${unit}` : "—";
+      card.append(caption,value); return card;
+    }));
+  }
+  cards("nutritionAverage", meals.length || 1);
+  cards("nutritionTotals", 1);
+  const macros = [["Protein",totals.protein*4,"#25804b"],["Carbs",totals.carbs*4,"#3978c5"],["Fat",totals.fat*9,"#c18a20"]];
+  const energy = macros.reduce((sum,m) => sum+m[1],0);
+  document.getElementById("macroBar").replaceChildren(...macros.map(([label,value,color]) => {
+    const part = document.createElement("span"); part.style.width = (energy ? value/energy*100 : 0)+"%"; part.style.background = color; return part;
+  }));
+  document.getElementById("macroLegend").textContent = energy ? macros.map(([label,value]) => `${label}: ${(value/energy*100).toFixed(1)}%`).join(" · ") : "No meals saved.";
+  document.getElementById("nutritionRows").replaceChildren(...meals.map(r => {
+    const row = document.createElement("tr");
+    [r.name,...metrics.map(([key]) => r[key])].forEach(value => { const cell = document.createElement("td"); cell.textContent = value; row.append(cell); });
+    return row;
+  }));
+}
+
+const people = document.getElementById("people");
+try { people.value = localStorage.getItem("people") || "4"; } catch (e) {}
+people.addEventListener("change", () => {
+  try { localStorage.setItem("people", people.value); } catch (e) {}
+  show(current);
+  showWeek();
+});
+
+document.getElementById("save").addEventListener("click", () => {
+  week.push(recipes[current].name);
+  storeWeek();
+  if (week.length < 7) spin();
+});
+document.getElementById("clear").addEventListener("click", () => { week = []; storeWeek(); });
+document.getElementById("spin").addEventListener("click", spin);
+spin();
+showWeek();
+</script>
+</body>
+</html>
